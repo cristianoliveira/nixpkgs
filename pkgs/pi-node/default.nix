@@ -1,7 +1,7 @@
 { pkgs ? import <nixpkgs> { }, ... }: {
   pi-node =
     let
-      version = "1.5.0";
+      version = "1.6.0";
 
       # Upstream does not check in packages/ai/src/providers/data (gitignored) and
       # build:offline fails without it. The npm tarball of @earendil-works/pi-ai is
@@ -10,7 +10,7 @@
       # Bump this hash together with version.
       modelDataTarball = pkgs.fetchurl {
         url = "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-${version}.tgz";
-        hash = "sha256-4yD+e9K5J3grqaN9NW/lg38aqWpGQyYQ4bO5zLdI6lw=";
+        hash = "sha256-1oMS7FdLyVnLf+4m2k9IdtBnrtm7vnbodjWeYNIpR0c=";
       };
     in
     pkgs.buildNpmPackage rec {
@@ -20,12 +20,12 @@
       src = pkgs.fetchFromGitHub {
         owner = "earendil-works";
         repo = "pi";
-        # Pin the commit referenced by the v1.5.0 release tag.
-        rev = "f9a26365568127461c47a07a37dcb42c140a3ac5";
-        hash = "sha256-eH3RuypmXeayuZ9lEag6KW3m2LSM4bDc4ogyHxjZMNI=";
+        # Pin the commit referenced by the v1.6.0 release tag.
+        rev = "faac585884ae2c013a6b1400f3e9e77f10b34bac";
+        hash = "sha256-UVQnOMYikjxi7JREcxPZh/Uamy0l4rBvhawHR/MZZgo=";
       };
 
-      npmDepsHash = "sha256-koVd02HEhEAOkcvIuUg4X1A6P6P0B+wJp4DJLwkH62w=";
+      npmDepsHash = "sha256-V7fRy44X50tqfFewWQ/k5UjvUt+AoMOZkTw/v0bib6o=";
       npmBuildScript = "build:offline";
 
       nativeBuildInputs = [
@@ -55,7 +55,8 @@
       installPhase = ''
         runHook preInstall
         mkdir -p $out/lib/pi $out/bin
-        cp -r packages node_modules package.json README.md LICENSE $out/lib/pi/
+        # Keep workspace targets so npm's app symlinks remain valid.
+        cp -r packages apps node_modules package.json README.md LICENSE $out/lib/pi/
         makeWrapper ${pkgs.nodejs}/bin/node $out/bin/pi \
           --add-flags $out/lib/pi/packages/coding-agent/dist/cli.js \
           --set PI_PACKAGE_DIR $out/lib/pi/packages/coding-agent

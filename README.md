@@ -36,7 +36,7 @@ nix run github:cristianoliveira/nixpkgs#jeq -- version
 
 `jeq` uses the verified v0.1.0 release archive for your macOS or Linux architecture. The package checks the archive's published SHA-256 before installing it. `jeq version` reports the release tag and commit.
 
-`pi` and `pi-node` are packaged at version 1.6.0. `pi` uses upstream standalone binaries on Linux and macOS; `pi-node` builds from source and runs with Node on Linux.
+`pi` and `pi-node` are packaged at version 1.8.0. `pi` uses upstream standalone binaries on Linux and macOS; `pi-node` builds from source and runs with Node on Linux.
 
 ### As an overlay
 

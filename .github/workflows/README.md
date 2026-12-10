@@ -53,7 +53,8 @@ For example:
 
 ```text
 brave<TAB>pkgs/brave/update.sh<TAB>brave<TAB>pkgs/brave
-pi<TAB>pkgs/pi/update-both.sh<TAB>pi,pi-node<TAB>pkgs/pi,pkgs/pi-node,README.md
+herdr-app<TAB>pkgs/herdr-app/update.sh<TAB>herdr-app<TAB>pkgs/herdr-app
+pi<TAB>pkgs/pi/update-both.sh<TAB>pi,pi-node<TAB>pkgs/pi,pkgs/pi-node
 ```
 
 The update script must be idempotent and leave files unchanged when no update is available. List every flake attribute produced by the script and every path it can change. The script is run from the repository root with Bash. Keep updates package-scoped so a failed build can be traced to its source.

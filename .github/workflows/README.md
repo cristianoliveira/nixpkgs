@@ -40,6 +40,24 @@ Example use cases:
 - **Report only**: Run with `skip-validation=true` to just see update reports without building
 - **Full update**: Run with defaults to check, validate, and create a PR
 
+### `update-packages.yml`
+Weekly generic package updater. It runs each script registered in `.github/package-update-scripts.tsv`, builds and smoke-tests only the changed flake attributes, then opens or updates a single PR. It also supports manual dispatch.
+
+To register a package, add a tab-separated row:
+
+```text
+name<TAB>update-script<TAB>flake-attributes<TAB>changed-paths
+```
+
+For example:
+
+```text
+brave<TAB>pkgs/brave/update.sh<TAB>brave<TAB>pkgs/brave
+pi<TAB>pkgs/pi/update-both.sh<TAB>pi,pi-node<TAB>pkgs/pi,pkgs/pi-node,README.md
+```
+
+The update script must be idempotent and leave files unchanged when no update is available. List every flake attribute produced by the script and every path it can change. The script is run from the repository root with Bash. Keep updates package-scoped so a failed build can be traced to its source.
+
 ## Package Update Script
 
 The `scripts/check-package-updates.sh` script is the heart of the daily update workflow.

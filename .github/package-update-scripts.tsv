@@ -1,0 +1,3 @@
+# name<TAB>update script<TAB>flake attributes<TAB>changed paths
+pi	pkgs/pi/update-both.sh	pi,pi-node	pkgs/pi,pkgs/pi-node,README.md
+brave	pkgs/brave/update.sh	brave	pkgs/brave

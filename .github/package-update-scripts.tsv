@@ -2,3 +2,4 @@
 pi	pkgs/pi/update-both.sh	pi,pi-node	pkgs/pi,pkgs/pi-node
 brave	pkgs/brave/update.sh	brave	pkgs/brave
 herdr-app	pkgs/herdr-app/update.sh	herdr-app	pkgs/herdr-app
+herdr-core	pkgs/herdr-core/update.sh	herdr-core	pkgs/herdr-core

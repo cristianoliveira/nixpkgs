@@ -24,6 +24,10 @@ on:
   schedule:
     - cron: '0 2 * * *'  # Run daily at 2:00 AM UTC
 
+permissions:
+  contents: write
+  pull-requests: write
+
 env:
   CACHIX_CACHE_NAME: ${{ secrets.CACHIX_CACHE_NAME }}
   CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
@@ -64,30 +68,32 @@ jobs:
           # Make script executable
           chmod +x ./scripts/check-package-updates.sh
 
-          # Run the update check script
-          if ! ./scripts/check-package-updates.sh > update-result.json 2>&1; then
-            echo "Script failed, but continuing to check results..."
+          # Keep diagnostics separate; stdout is the machine-readable JSON result.
+          if ! ./scripts/check-package-updates.sh > update-result.json 2> update-check.log; then
+            cat update-check.log >&2
+            echo "Package update check failed" >&2
+            exit 1
           fi
 
-          # Display the result
+          echo "::group::Update Check Logs"
+          cat update-check.log
+          echo "::endgroup::"
           echo "::group::Update Check Result"
           cat update-result.json
           echo "::endgroup::"
 
-          # Check if result is valid JSON
-          if ! jq empty update-result.json 2>/dev/null; then
-            echo "Result is not valid JSON"
-            echo "has-updates=false" >> $GITHUB_OUTPUT
-            echo "packages=" >> $GITHUB_OUTPUT
-            exit 0
+          # Fail closed rather than report a successful run with no updates.
+          if ! jq -e '.packages | type == "array"' update-result.json >/dev/null; then
+            echo "Update checker did not return valid package JSON" >&2
+            exit 1
           fi
 
-          # Parse the result
+          # pi's updater maintains both the standalone and Node packages.
           has_updates=$(jq -r '.packages | length > 0' update-result.json)
-          packages=$(jq -r '.packages | join(",")' update-result.json)
+          packages=$(jq -r '.packages | map(if . == "pi" then ["pi", "pi-node"] else [.] end) | flatten | unique | join(",")' update-result.json)
 
-          echo "has-updates=$has_updates" >> $GITHUB_OUTPUT
-          echo "packages=$packages" >> $GITHUB_OUTPUT
+          echo "has-updates=$has_updates" >> "$GITHUB_OUTPUT"
+          echo "packages=$packages" >> "$GITHUB_OUTPUT"
 
           echo "Has updates: $has_updates"
           echo "Packages: $packages"
@@ -229,15 +235,3 @@ jobs:
           - Review the uploaded artifacts for error messages
           - Check if package URLs or release formats have changed
           EOF
-
-      - name: Comment on issue (if configured)
-        if: false  # Disabled by default, enable with an issue number
-        uses: actions/github-script@v7
-        with:
-          script: |
-            github.rest.issues.createComment({
-              issue_number: 1,  # Replace with your tracking issue number
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: '## Package Update Check Failed\n\nThe daily package update check failed. Please investigate the workflow logs.'
-            })

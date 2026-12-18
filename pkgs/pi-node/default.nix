@@ -1,7 +1,7 @@
 { pkgs ? import <nixpkgs> { }, ... }: {
   pi-node =
     let
-      version = "1.9.0";
+      version = "1.10.0";
 
       # Upstream does not check in packages/ai/src/providers/data (gitignored) and
       # build:offline fails without it. The npm tarball of @earendil-works/pi-ai is
@@ -10,7 +10,7 @@
       # Bump this hash together with version.
       modelDataTarball = pkgs.fetchurl {
         url = "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-${version}.tgz";
-        hash = "sha256-3JxL64Utm5fMmaU8mVDW99NT4wyyvFXehpAYCvZrC1w=";
+        hash = "sha256-9CBEAIPUAZ6VfrqoytZ9gYc8ZmIy8Ii5vE3UrlWNfBE=";
       };
     in
     pkgs.buildNpmPackage rec {
@@ -20,12 +20,12 @@
       src = pkgs.fetchFromGitHub {
         owner = "earendil-works";
         repo = "pi";
-        # Pin the commit referenced by the v1.9.0 release tag.
-        rev = "1a6ac0bd5f435e21e35f1f9314ac24765664820d";
-        hash = "sha256-TXIHwgGwwzD1bA2OSquy9t3pR2bqOX5+lBshIEy+HQw=";
+        # Pin the commit referenced by the v1.10.0 release tag.
+        rev = "23b38e60d3506a7fefc2b31db65e680f4d7a8350";
+        hash = "sha256-ip/MzyjVi29f2MoYCYYPIN3UpeUmAElD2U7D/h5A6KE=";
       };
 
-      npmDepsHash = "sha256-O2hN8C6Db/EQZAv2pvgjjsdFQFpcgbSy0CSlDWkkagw=";
+      npmDepsHash = "sha256-Y9cQ9Ow4hC/nY7fxpDziEPU3BNVZXsWXYHvYQGI7X30=";
       npmBuildScript = "build:offline";
 
       nativeBuildInputs = [

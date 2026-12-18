@@ -41,7 +41,7 @@ jobs:
           for package in "${packages[@]}"; do
             flake_attrs+=(".#${package}")
           done
-          nix build "${flake_attrs[@]}" --print-build-logs
+          nix build --no-link "${flake_attrs[@]}" --print-build-logs
 
       - name: Smoke-test updated packages
         if: steps.update.outputs.has-updates == 'true'

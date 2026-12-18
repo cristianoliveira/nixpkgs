@@ -31,7 +31,7 @@ mkdir -p "$TMP_DIR"
 # List of packages with their update scripts/methods
 declare -A PACKAGE_UPDATE_METHODS=(
 ["brave"]="script:pkgs/brave/update.sh"
-["pi"]="script:pkgs/pi/update.sh"
+["pi"]="script:pkgs/pi/update-both.sh"
 ["opencode"]="script:pkgs/opencode/upgrade-opencode"
 
 # Binary releases with per-platform hashes
@@ -95,7 +95,8 @@ run_update_script() {
 
   cd "${REPO_ROOT}"
 
-  if bash "${script}"; then
+  # Update scripts may print progress to stdout; reserve stdout for final JSON.
+  if bash "${script}" >&2; then
     log_success "Update script for $pkg completed successfully"
 
     # Check if there are changes

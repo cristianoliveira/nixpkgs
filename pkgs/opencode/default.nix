@@ -10,7 +10,7 @@
 #   nix hash convert --hash-algo sha256 06wg50zymn83a8irbw67nir9ahn2vqszqjibcw8gzpw3r6ds5xpj
 pkgs: {
   opencode = let
-    version = "1.4.6";
+    version = "2.6.5";
     needsPatchelf = pkgs.stdenv.isLinux && !pkgs.stdenv.hostPlatform.isMusl;
 
     # Determine the architecture-specific file and URL
@@ -35,20 +35,20 @@ pkgs: {
     # Linux arm64-musl: nix-prefetch-url https://github.com/anomalyco/opencode/releases/download/v1.2.24/opencode-linux-arm64-musl.tar.gz
     sha256 = if pkgs.stdenv.isDarwin then
       if pkgs.stdenv.isAarch64 then
-        "sha256-FteBlEmU6qmKEDeyw2ek/7kTOuRJsVxImE8znqLHgqU="
+        "sha256-o4Ljb7mbAe9RTDMg9XA0TAq0CvvqVEie7nC4OH5IUIE="
       else
-        "sha256-ljoO3STe4Z168NuI/Jz9JnXTPm/SDQBGqlLVrr5yQ2E="
+        "sha256-P1GcU4YV0C94EYqGnUqwSHEwVsjy2jpVGtcHM4bqvxQ="
     else if pkgs.stdenv.isLinux then
       if pkgs.stdenv.isAarch64 then
         if pkgs.stdenv.hostPlatform.isMusl then
-          "sha256-EVvymcWMwqUf0mlb+nkZutSRCruDuxwB9QPiQ244FvQ="  # arm64-musl
+          "sha256-e4NhAy7CWltD99y87cJ/vHpPI6Wof3sD502nvy6VJhQ="  # arm64-musl
         else
-          "sha256-TLq5z5EoC5RD2qJ+VLy4oDDvV5hX7yzdOo5lIUIsPQ0="  # arm64
+          "sha256-Tg7/k3qU6kWjVK2RuN42GJPjObbdjudVUfL0ztcbywA="  # arm64
       else  # x64
         if pkgs.stdenv.hostPlatform.isMusl then
-          "sha256-46+IXahxOLCCqV8wMpK3b5TVMywgPWiKZG3mMtc/S2E="  # x64-baseline-musl
+          "sha256-2Wqr9t5/LLSyuA3UEk4rLVfiOWD2cs8FHnh1yws4Zao="  # x64-baseline-musl
         else
-          "sha256-clnQBAlDIG0kJ60P2Cr3cUOWiF/5HcUW438lp5/DTvE="  # x64-baseline
+          "sha256-z1yUMBAF6yaRqlJqH7XyKVrYfOqWC4wQrx76PghXxmg="  # x64-baseline
     else throw "Unsupported platform";
 
     src = pkgs.fetchurl {

@@ -1,7 +1,7 @@
 { pkgs ? import <nixpkgs> { }, ... }: {
   pi =
     let
-      version = "1.10.0";
+      version = "1.11.0";
 
       # Determine the architecture-specific file
       archFile =
@@ -18,10 +18,10 @@
       # nix-prefetch-url https://github.com/earendil-works/pi/releases/download/v${version}/pi-linux-x64.tar.gz
       sha256 =
         if pkgs.stdenv.isDarwin then
-          if pkgs.stdenv.isAarch64 then "sha256-9ismfD9aR7XPLFYPiDtZn1ML4XKeWjO030dp6bMrH48="
-          else "sha256-7wAhK7Y0f4HJwKsf3k0HupWP+yYHjgfmxiAqsZB/5OY="
-        else if pkgs.stdenv.isAarch64 then "sha256-ikgbOhZ/hEKBPiJjsfYCWplICsObHQL4QbRieosqqro="
-        else "sha256-nTq2PIj5l0t0UmsgZZL1Cy725YWKUBbRdKAjSyimvYI=";
+          if pkgs.stdenv.isAarch64 then "sha256-RGKFg7NU6m7TZSvvyPvt/96mNwhs2EXS4Q6DR/JDZiE="
+          else "sha256-ej3Uosxv+SzKM1UwBLcTftCFwBTrbfDpAvnQ/gRvcu8="
+        else if pkgs.stdenv.isAarch64 then "sha256-0T37Dqh7usK3QLeikORK7e0xSu+DdqcJywElRSgYbKk="
+        else "sha256-NH4vnyoz7KCLYFh+In6pJidyvx80Rwipt/wx99K8tro=";
 
       src = pkgs.fetchurl {
         url = "https://github.com/earendil-works/pi/releases/download/v${version}/${archFile}";
